@@ -10,6 +10,7 @@ import { YazmartTemplate } from '../Templates/YazmartTemplate';
 import { ModernMinimalNoSigTemplate } from '../Templates/ModernMinimalNoSigTemplate';
 import { ElegantFrameNoSigTemplate } from '../Templates/ElegantFrameNoSigTemplate';
 import { TechEnterpriseNoSigTemplate } from '../Templates/TechEnterpriseNoSigTemplate';
+import { ArdhiMartTemplate } from '../Templates/ArdhiMartTemplate';
 import { Download, Printer, ZoomIn, ZoomOut, RotateCcw, FileText, Edit3 } from 'lucide-react';
 import { exportToPdf } from '../../utils/pdfExport';
 import { getCompanyPreset } from '../../constants/companyPresets';
@@ -43,6 +44,8 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
         return <ElegantFrameNoSigTemplate data={letterData} onUpdate={onUpdate} />;
       case 'tech_enterprise_nosig':
         return <TechEnterpriseNoSigTemplate data={letterData} onUpdate={onUpdate} />;
+      case 'ardhimart':
+        return <ArdhiMartTemplate data={letterData} onUpdate={onUpdate} />;
       case 'corporate':
       default:
         return <ModernCorporateTemplate data={letterData} onUpdate={onUpdate} />;

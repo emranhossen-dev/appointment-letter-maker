@@ -12,17 +12,17 @@ const ardhimart = clone(YAZMART_SAMPLE_DATA);
 ardhimart.company = {
   ...ardhimart.company,
   name: 'ArdhiMart',
-  tagline: '',
+  tagline: 'Ultimate Gifts Solution',
   logoUrl: '',
   address: '19B/4, Block-F, Tikkapara, Mohammadpur',
   city: 'Dhaka',
-  phone: '+880 1895627138',
+  phone: '01895-627138',
   email: 'martardhi@gmail.com',
-  website: 'ardhimart.com',
-  signatoryName: '',
-  signatoryTitle: 'Authorized Person',
+  website: 'www.ardhimart.com',
+  signatoryName: 'Founder',
+  signatoryTitle: 'Founder',
 };
-ardhimart.style = { ...ardhimart.style, templateId: 'modern_minimal_nosig', primaryColor: '#0f172a' };
+ardhimart.style = { ...ardhimart.style, templateId: 'ardhimart', primaryColor: '#1b3a6b' };
 
 const withTemplate = (base: AppointmentLetterData, templateId: AppointmentLetterData['style']['templateId'], color: string) => {
   const d = clone(base);
