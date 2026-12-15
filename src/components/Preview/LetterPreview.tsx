@@ -12,6 +12,7 @@ import { ElegantFrameNoSigTemplate } from '../Templates/ElegantFrameNoSigTemplat
 import { TechEnterpriseNoSigTemplate } from '../Templates/TechEnterpriseNoSigTemplate';
 import { Download, Printer, ZoomIn, ZoomOut, RotateCcw, FileText, Edit3 } from 'lucide-react';
 import { exportToPdf } from '../../utils/pdfExport';
+import { getCompanyPreset } from '../../constants/companyPresets';
 
 interface LetterPreviewProps {
   data: AppointmentLetterData;
@@ -146,10 +147,11 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
                 </div>
                 <div className="hidden print:block">
                   {data.batchEmployees.map((emp) => {
+                    const preset = getCompanyPreset(emp.companyId);
                     const empData: AppointmentLetterData = {
-                      ...data,
+                      ...(preset || data),
                       employee: {
-                        ...data.employee,
+                        ...(preset?.employee || data.employee),
                         name: emp.name,
                         designation: emp.designation,
                         department: emp.department !== undefined ? emp.department : (data.employee.department || ''),
@@ -158,8 +160,11 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
                       },
                       customGreeting: '',
                       compensation: {
-                        ...data.compensation,
+                        ...(preset?.compensation || data.compensation),
                         baseSalary: emp.baseSalary,
+                        components: (preset?.compensation || data.compensation).components.map((c) =>
+                          /basic/i.test(c.name) ? { ...c, amount: emp.baseSalary } : c,
+                        ),
                       },
                     };
                     return (

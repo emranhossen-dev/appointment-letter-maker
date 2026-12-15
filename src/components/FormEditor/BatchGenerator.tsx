@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import type { AppointmentLetterData, BatchEmployeeInput } from '../../types/appointment';
 import { Users, Plus, Trash2, Printer, FileSpreadsheet, CheckCircle2, ChevronRight, Download } from 'lucide-react';
 import { exportBatchPdfsZip } from '../../utils/batchPdfZip';
+import { parseBulkCsv } from '../../utils/bulkCsv';
+import { COMPANY_IDS, getCompanyPreset } from '../../constants/companyPresets';
 
 interface BatchGeneratorProps {
   data: AppointmentLetterData;
@@ -92,54 +94,49 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
 
   const applyEmployeeToLetter = (emp: BatchEmployeeInput, currentList: BatchEmployeeInput[] = employees) => {
     setActiveEmployeeId(emp.id);
+    const preset = getCompanyPreset(emp.companyId);
+    const base = preset || data;
     onChange({
-      ...data,
+      ...base,
       batchEmployees: currentList,
       employee: {
-        ...data.employee,
+        ...base.employee,
         name: emp.name,
         designation: emp.designation,
-        department: emp.department || data.employee.department,
+        department: emp.department || '',
         issueDate: emp.issueDate,
         joiningDate: emp.joiningDate,
       },
       compensation: {
-        ...data.compensation,
+        ...base.compensation,
         baseSalary: emp.baseSalary,
+        components: base.compensation.components.map((c) =>
+          /basic/i.test(c.name) ? { ...c, amount: emp.baseSalary } : c,
+        ),
       },
     });
   };
 
-  const handleParseCsv = () => {
-    if (!csvText.trim()) return;
-
-    const lines = csvText.trim().split('\n');
-    const parsed: BatchEmployeeInput[] = [];
-
-    lines.forEach((line, index) => {
-      const parts = line.split(',').map((p) => p.trim());
-      if (parts.length >= 2) {
-        parsed.push({
-          id: `${Date.now()}-${index}`,
-          name: parts[0] || `Employee ${index + 1}`,
-          designation: parts[1] || 'Hand Stitcher',
-          baseSalary: parseInt(parts[2]) || 12000,
-          issueDate: parts[3] || data.employee.issueDate || '2026-08-15',
-          joiningDate: parts[3] || data.employee.joiningDate || '2026-08-15',
-          department: data.employee.department || 'Production',
-        });
-      }
-    });
-
+  const applyParsedCsv = (text: string) => {
+    const { employees: parsed, errors } = parseBulkCsv(text);
     if (parsed.length > 0) {
       setEmployees(parsed);
       setActiveEmployeeId(parsed[0].id);
       applyEmployeeToLetter(parsed[0], parsed);
       setShowCsvImporter(false);
       setCsvText('');
-    } else {
-      alert('Invalid text format. Format line as: Name, Designation, Salary, Date');
     }
+    if (errors.length > 0) alert(errors.join('\n'));
+    else if (parsed.length === 0)
+      alert('Invalid CSV. Format: company, Name, Designation, Date, Salary');
+  };
+
+  const handleParseCsv = () => {
+    if (csvText.trim()) applyParsedCsv(csvText);
+  };
+
+  const handleCsvFile = async (file: File | undefined) => {
+    if (file) applyParsedCsv(await file.text());
   };
 
   const handleBatchPrint = () => {
@@ -190,14 +187,16 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
         {showCsvImporter && (
           <div className="pt-2 space-y-2">
             <p className="text-[11px] text-slate-400 leading-snug">
-              Paste employee records line-by-line format: <br />
-              <code className="text-amber-300 font-mono">Name, Designation, Salary, Date</code>
+              Company ID diye line-by-line likhun ba CSV file import korun: <br />
+              <code className="text-amber-300 font-mono">company, Name, Designation, Date, Salary, Department</code>
+              <br />
+              <span className="text-slate-500">Company IDs: {COMPANY_IDS.join(', ')}</span>
             </p>
             <textarea
               rows={3}
               value={csvText}
               onChange={(e) => setCsvText(e.target.value)}
-              placeholder="Fatema Begum, Senior Hand Stitcher, 15000, 2026-08-15&#10;Rahima Khatun, Artisan, 12500, 2026-08-15"
+              placeholder="yazmart, Emran Hossen, Content Creator, 10-10-2026, 8000&#10;creative-decore, Fatema Begum, Senior Hand Stitcher, 15-08-2026, 15000, Production"
               className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-100 font-mono focus:outline-none focus:border-amber-500"
             />
             <button
@@ -207,6 +206,15 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
             >
               Parse & Generate All
             </button>
+            <label className="ml-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer inline-block">
+              Import CSV File
+              <input
+                type="file"
+                accept=".csv,text/csv"
+                className="hidden"
+                onChange={(e) => handleCsvFile(e.target.files?.[0])}
+              />
+            </label>
           </div>
         )}
       </div>
@@ -287,6 +295,29 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
 
               {/* Form Input Grid for Employee */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div>
+                  <label className="block text-[10px] text-slate-400 mb-0.5">Company ID</label>
+                  <select
+                    value={emp.companyId || ''}
+                    onChange={(e) => handleUpdateEmployee(emp.id, 'companyId', e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-amber-500"
+                  >
+                    <option value="">Current company</option>
+                    {COMPANY_IDS.map((id) => (
+                      <option key={id} value={id}>{id}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] text-slate-400 mb-0.5">Department</label>
+                  <input
+                    type="text"
+                    value={emp.department || ''}
+                    onChange={(e) => handleUpdateEmployee(emp.id, 'department', e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-amber-500"
+                    placeholder="e.g. Marketing"
+                  />
+                </div>
                 <div>
                   <label className="block text-[10px] text-slate-400 mb-0.5">Name</label>
                   <input

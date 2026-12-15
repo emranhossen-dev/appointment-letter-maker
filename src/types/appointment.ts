@@ -60,6 +60,7 @@ export type TemplateId = 'corporate' | 'classic' | 'startup' | 'executive' | 'fo
 
 export interface BatchEmployeeInput {
   id: string;
+  companyId?: string;
   name: string;
   designation: string;
   department?: string;
