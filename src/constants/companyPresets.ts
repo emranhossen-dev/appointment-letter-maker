@@ -14,7 +14,7 @@ ardhimart.company = {
   name: 'ArdhiMart',
   tagline: '',
   logoUrl: '',
-  address: '',
+  address: '19B/4, Block-F, Tikkapara, Mohammadpur',
   city: 'Dhaka',
   phone: '+880 1895627138',
   email: 'martardhi@gmail.com',
