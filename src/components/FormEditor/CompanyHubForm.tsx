@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import type { AppointmentLetterData } from '../../types/appointment';
 import { FOOD_FOR_HEALTH_SAMPLE_DATA, CREATIVE_DECORE_SAMPLE_DATA, YAZMART_SAMPLE_DATA, ENGLISH_SAMPLE_DATA } from '../../constants/initialData';
 import { BatchGenerator } from './BatchGenerator';
-import { COMPANY_IDS } from '../../constants/companyPresets';
+import { COMPANY_IDS, getCompanyPreset } from '../../constants/companyPresets';
 import { Building, Check, Plus, Trash2, ShieldCheck, Scissors, ShoppingBag, UserCheck } from 'lucide-react';
 
 interface CompanyHubFormProps {
@@ -173,6 +173,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-blue-600 border border-blue-400" />
                   <span className="font-bold text-sm text-slate-100">YazMart Official</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: yazmart</span>
                 </div>
                 {activeTemplateId === 'yazmart' && (
                   <Check className="w-4 h-4 text-blue-400" />
@@ -202,6 +203,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-slate-700 border border-slate-400" />
                   <span className="font-bold text-sm text-slate-100">Modern Minimal (No-Sign)</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: modern-minimal</span>
                 </div>
                 {activeTemplateId === 'modern_minimal_nosig' && (
                   <Check className="w-4 h-4 text-slate-300" />
@@ -231,6 +233,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-amber-700 border border-amber-400" />
                   <span className="font-bold text-sm text-slate-100">Elegant Frame (No-Sign)</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: elegant-frame</span>
                 </div>
                 {activeTemplateId === 'elegant_frame_nosig' && (
                   <Check className="w-4 h-4 text-amber-400" />
@@ -260,6 +263,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-cyan-600 border border-cyan-400" />
                   <span className="font-bold text-sm text-slate-100">Tech Enterprise (No-Sign)</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: tech-enterprise</span>
                 </div>
                 {activeTemplateId === 'tech_enterprise_nosig' && (
                   <Check className="w-4 h-4 text-cyan-400" />
@@ -289,6 +293,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-amber-700 border border-amber-400" />
                   <span className="font-bold text-sm text-slate-100">Creative Decore</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: creative-decore</span>
                 </div>
                 {activeTemplateId === 'creative_decore' && (
                   <Check className="w-4 h-4 text-amber-400" />
@@ -318,6 +323,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-emerald-700 border border-emerald-400" />
                   <span className="font-bold text-sm text-slate-100">Food For Health</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: food-for-health</span>
                 </div>
                 {activeTemplateId === 'food_for_health' && (
                   <Check className="w-4 h-4 text-emerald-400" />
@@ -329,6 +335,27 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
             </div>
             <span className="mt-3 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded self-start border border-emerald-500/20">
               Verified Layout
+            </span>
+          </button>
+
+          {/* ArdhiMart Card */}
+          <button
+            type="button"
+            onClick={() => { const preset = getCompanyPreset('ardhimart'); if (preset) onChange({ ...preset, employee: { ...preset.employee, ...data.employee } }); }}
+            className="p-4 rounded-xl border text-left transition relative flex flex-col justify-between bg-slate-900/40 border-slate-800 hover:border-slate-700"
+          >
+            <div>
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-400" />
+                <span className="font-bold text-sm text-slate-100">ArdhiMart</span>
+                <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: ardhimart</span>
+              </div>
+              <p className="text-xs text-slate-400 leading-snug">
+                ArdhiMart letter pad (Modern Minimal layout, no signature).
+              </p>
+            </div>
+            <span className="mt-3 text-[10px] font-semibold text-slate-300 bg-slate-500/10 px-2 py-0.5 rounded self-start border border-slate-500/20">
+              CSV ID: ardhimart
             </span>
           </button>
 
@@ -347,6 +374,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-blue-600 border border-blue-400" />
                   <span className="font-bold text-sm text-slate-100">Nexus Innovation Tech</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: corporate</span>
                 </div>
                 {activeTemplateId === 'corporate' && (
                   <Check className="w-4 h-4 text-blue-400" />
