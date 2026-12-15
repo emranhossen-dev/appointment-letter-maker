@@ -1,49 +1,26 @@
-import html2canvas from 'html2canvas';
+import { toPng } from 'html-to-image';
 import jsPDF from 'jspdf';
 
+/**
+ * Single-letter PDF export. Uses html-to-image (browser rendering)
+ * instead of html2canvas, which cannot parse Tailwind v4 oklch() colors.
+ */
 export const exportToPdf = async (elementId: string, filename: string = 'Appointment_Letter.pdf') => {
   const element = document.getElementById(elementId);
   if (!element) return;
 
   try {
-    const canvas = await html2canvas(element, {
-      scale: 2, // High resolution for crisp text
-      useCORS: true,
-      logging: false,
+    const sheet = element.querySelector<HTMLElement>('.a4-sheet') || element;
+    const imgData = await toPng(sheet, {
+      pixelRatio: 2,
       backgroundColor: '#ffffff',
-      windowWidth: 1200,
+      cacheBust: true,
     });
-
-    const imgData = canvas.toDataURL('image/png');
-    
-    // A4 Dimensions in mm: 210 x 297
-    const pdf = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4',
-    });
-
-    const imgWidth = 210;
-    const pageHeight = 297;
-    const imgHeight = (canvas.height * imgWidth) / canvas.width;
-    let heightLeft = imgHeight;
-    let position = 0;
-
-    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
-    heightLeft -= pageHeight;
-
-    // Handle multiple pages if letter is longer than 1 page
-    while (heightLeft > 0) {
-      position = heightLeft - imgHeight;
-      pdf.addPage();
-      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
-      heightLeft -= pageHeight;
-    }
-
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
     pdf.save(filename);
   } catch (error) {
     console.error('Failed to generate PDF:', error);
-    // Fallback to print window
     window.print();
   }
 };
