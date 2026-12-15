@@ -65,7 +65,11 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
   };
 
   const handleUpdateEmployee = (id: string, field: keyof BatchEmployeeInput, value: any) => {
-    const updated = employees.map((emp) => (emp.id === id ? { ...emp, [field]: value } : emp));
+    handleUpdateEmployeeFields(id, { [field]: value } as Partial<BatchEmployeeInput>);
+  };
+
+  const handleUpdateEmployeeFields = (id: string, fields: Partial<BatchEmployeeInput>) => {
+    const updated = employees.map((emp) => (emp.id === id ? { ...emp, ...fields } : emp));
     setEmployees(updated);
 
     const active = updated.find((e) => e.id === (id === activeEmployeeId ? id : activeEmployeeId)) || updated[0];
@@ -308,10 +312,12 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
                   <input
                     type="date"
                     value={emp.issueDate}
-                    onChange={(e) => {
-                      handleUpdateEmployee(emp.id, 'issueDate', e.target.value);
-                      handleUpdateEmployee(emp.id, 'joiningDate', e.target.value);
-                    }}
+                    onChange={(e) =>
+                      handleUpdateEmployeeFields(emp.id, {
+                        issueDate: e.target.value,
+                        joiningDate: e.target.value,
+                      })
+                    }
                     className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-amber-500"
                   />
                 </div>
