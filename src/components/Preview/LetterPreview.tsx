@@ -135,7 +135,7 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
       {/* Main Screen Preview & Unified Print Area */}
       <div className="flex-1 overflow-auto p-4 sm:p-8 pb-16 flex justify-center items-start bg-slate-900/60 no-scrollbar print:bg-white print:p-0 print:overflow-visible print:block print:h-auto">
         <div 
-          className="transition-transform duration-150 ease-out origin-top shadow-2xl my-4 print:shadow-none print:transform-none print:m-0"
+          className="print-zoom-reset transition-transform duration-150 ease-out origin-top shadow-2xl my-4 print:shadow-none print:m-0"
           style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
         >
           <div id="appointment-letter-print-area" className="print-area print:w-full">

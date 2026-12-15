@@ -112,6 +112,16 @@ html, body, #root {
     overflow: hidden !important;
   }
 
+  /* Borderless print: cancel the on-screen preview zoom/padding so the
+     A4 sheet fills the full page width with no white side bands. */
+  .print-zoom-reset {
+    transform: none !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
   .print-area {
     display: block !important;
     position: static !important;
@@ -129,7 +139,7 @@ html, body, #root {
     min-height: 297mm !important;
     max-height: 297mm !important;
     padding: 0.5in !important;
-    margin: 0 auto !important;
+    margin: 0 !important;
     box-shadow: none !important;
     border: none !important;
     background: #ffffff !important;
