@@ -2,6 +2,7 @@ import React from 'react';
 import type { AppointmentLetterData } from '../../types/appointment';
 import { formatDateDisplay } from '../../utils/formatters';
 import { EditableText } from './EditableText';
+import { Phone, Mail, Globe } from 'lucide-react';
 
 interface TemplateProps {
   data: AppointmentLetterData;
@@ -37,9 +38,9 @@ export const ArdhiMartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) =
             )}
           </div>
           <div className="text-right text-xs text-slate-700 space-y-1 pt-1">
-            <p>◉ <EditableText value={company.phone} onChange={(v) => updateCompany('phone', v)} /></p>
-            <p>◉ <EditableText value={company.email} onChange={(v) => updateCompany('email', v)} /></p>
-            <p>◉ <EditableText value={company.website} onChange={(v) => updateCompany('website', v)} /></p>
+            <p className="flex items-center justify-end gap-1.5"><Phone className="w-3.5 h-3.5 text-amber-500" /><EditableText value={company.phone} onChange={(v) => updateCompany('phone', v)} /></p>
+            <p className="flex items-center justify-end gap-1.5"><Mail className="w-3.5 h-3.5 text-amber-500" /><EditableText value={company.email} onChange={(v) => updateCompany('email', v)} /></p>
+            <p className="flex items-center justify-end gap-1.5"><Globe className="w-3.5 h-3.5 text-amber-500" /><EditableText value={company.website} onChange={(v) => updateCompany('website', v)} /></p>
           </div>
         </div>
         <div className="border-t-2 border-[#1b3a6b] mt-3" />
@@ -68,7 +69,7 @@ export const ArdhiMartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) =
           <EditableText value={employee.designation} onChange={(v) => updateEmployee('designation', v)} />
         </p>
 
-        <div className="text-sm leading-relaxed mt-5 space-y-4 text-slate-800">
+        <div className="text-sm leading-relaxed mt-5 space-y-4 text-slate-800 text-justify">
           <p className="font-semibold">Dear {employee.name},</p>
           <p>
             We are pleased to inform you that you have been selected for the position of {employee.designation} at

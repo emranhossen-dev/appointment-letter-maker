@@ -19,7 +19,7 @@ ardhimart.company = {
   phone: '01895-627138',
   email: 'martardhi@gmail.com',
   website: 'www.ardhimart.com',
-  signatoryName: 'Founder',
+  signatoryName: 'Ali Neoaz',
   signatoryTitle: 'Founder',
 };
 ardhimart.style = { ...ardhimart.style, templateId: 'ardhimart', primaryColor: '#1b3a6b' };
