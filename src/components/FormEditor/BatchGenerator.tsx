@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { AppointmentLetterData, BatchEmployeeInput } from '../../types/appointment';
-import { Users, Plus, Trash2, Printer, FileSpreadsheet, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Users, Plus, Trash2, Printer, FileSpreadsheet, CheckCircle2, ChevronRight, Download } from 'lucide-react';
+import { exportBatchPdfsZip } from '../../utils/batchPdfZip';
 
 interface BatchGeneratorProps {
   data: AppointmentLetterData;
@@ -41,6 +42,7 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
   const [activeEmployeeId, setActiveEmployeeId] = useState<string>('1');
   const [showCsvImporter, setShowCsvImporter] = useState(false);
   const [csvText, setCsvText] = useState('');
+  const [isZipping, setIsZipping] = useState(false);
 
   React.useEffect(() => {
     if (!data.batchEmployees || data.batchEmployees.length === 0) {
@@ -142,6 +144,17 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
 
   const handleBatchPrint = () => {
     window.print();
+  };
+
+  const handleDownloadZip = async () => {
+    setIsZipping(true);
+    try {
+      await exportBatchPdfsZip(employees.map((e) => e.name));
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'ZIP download failed.');
+    } finally {
+      setIsZipping(false);
+    }
   };
 
   return (
@@ -328,7 +341,7 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
       </div>
 
       {/* Print All Button */}
-      <div className="pt-2">
+      <div className="pt-2 space-y-2">
         <button
           type="button"
           onClick={handleBatchPrint}
@@ -336,6 +349,15 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
         >
           <Printer className="w-4 h-4" />
           <span>Print All {employees.length} Appointment Letters</span>
+        </button>
+        <button
+          type="button"
+          onClick={handleDownloadZip}
+          disabled={isZipping}
+          className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white font-bold text-sm shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <Download className="w-4 h-4" />
+          <span>{isZipping ? 'Preparing ZIP...' : `Download ${employees.length} PDFs (ZIP, name-wise)`}</span>
         </button>
       </div>
     </div>
