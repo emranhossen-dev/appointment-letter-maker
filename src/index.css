@@ -122,10 +122,20 @@ html, body, #root {
     box-shadow: none !important;
   }
 
+  /* Only the letter prints: hide all app chrome/layout so nothing
+     offsets or scales the sheet (white side bands / blank page). */
+  body * {
+    visibility: hidden !important;
+  }
+  .print-area, .print-area * {
+    visibility: visible !important;
+  }
   .print-area {
     display: block !important;
-    position: static !important;
-    width: 100% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
     transform: none !important;
@@ -135,9 +145,9 @@ html, body, #root {
 
   .a4-sheet {
     width: 210mm !important;
-    height: 297mm !important;
-    min-height: 297mm !important;
-    max-height: 297mm !important;
+    height: 296.5mm !important;
+    min-height: 296.5mm !important;
+    max-height: 296.5mm !important;
     padding: 0.5in !important;
     margin: 0 !important;
     box-shadow: none !important;
@@ -164,10 +174,15 @@ html, body, #root {
     break-after: page !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-    height: 297mm !important;
+    height: 296.5mm !important;
     width: 210mm !important;
     display: flex !important;
     flex-direction: column !important;
+  }
+
+  .print-page-break:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
   }
 
   /* Force background colors & banners to print accurately */
