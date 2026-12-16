@@ -3,6 +3,7 @@ import type { AppointmentLetterData } from '../../types/appointment';
 import { formatDateDisplay } from '../../utils/formatters';
 import { EditableText } from './EditableText';
 import { Phone, Mail, Globe } from 'lucide-react';
+import { ARDHIMART_SIGNATURE } from '../../constants/companyLogos';
 
 interface TemplateProps {
   data: AppointmentLetterData;
@@ -96,8 +97,8 @@ export const ArdhiMartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) =
         <div className="mt-auto flex justify-end pb-6">
           <div className="w-56 text-sm">
             <p className="font-semibold mb-14">Sincerely,</p>
-            {company.signatureUrl ? (
-              <img src={company.signatureUrl} alt="Founder signature" className="h-12 object-contain mb-1" />
+            {(company.signatureUrl || ARDHIMART_SIGNATURE) ? (
+              <img src={company.signatureUrl || ARDHIMART_SIGNATURE} alt="Founder signature" className="h-12 object-contain mb-1" />
             ) : (
               <div className="border-t border-slate-400 mb-2" />
             )}
