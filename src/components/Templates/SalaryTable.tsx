@@ -20,20 +20,7 @@ export const SalaryTable: React.FC<SalaryTableProps> = ({ compensation, primaryC
     if (onUpdate) onUpdate({ ...compensation, baseSalary: num });
   };
 
-  const updateComponentName = (id: string, name: string) => {
-    if (onUpdate) {
-      const updatedComps = compensation.components.map(c => c.id === id ? { ...c, name } : c);
-      onUpdate({ ...compensation, components: updatedComps });
-    }
-  };
 
-  const updateComponentAmount = (id: string, amountStr: string) => {
-    const num = parseFloat(amountStr.replace(/[^0-9.]/g, '')) || 0;
-    if (onUpdate) {
-      const updatedComps = compensation.components.map(c => c.id === id ? { ...c, amount: num } : c);
-      onUpdate({ ...compensation, components: updatedComps });
-    }
-  };
 
   // If showTable is false, render an elegant single-line salary box instead of hiding salary completely
   if (!compensation.showTable) {
@@ -52,8 +39,6 @@ export const SalaryTable: React.FC<SalaryTableProps> = ({ compensation, primaryC
     );
   }
 
-  const allowances = compensation.components.filter(c => c.type === 'allowance');
-  const deductions = compensation.components.filter(c => c.type === 'deduction');
 
   return (
     <div className="my-4 text-xs sm:text-sm font-sans page-break-inside-avoid">
@@ -86,55 +71,6 @@ export const SalaryTable: React.FC<SalaryTableProps> = ({ compensation, primaryC
             </td>
           </tr>
 
-          {/* Allowances */}
-          {allowances.map((comp) => (
-            <tr key={comp.id}>
-              <td className="border border-slate-300 p-1.5 text-slate-700 pl-3">
-                + <EditableText value={comp.name} onChange={(v) => updateComponentName(comp.id, v)} />
-              </td>
-              <td className="border border-slate-300 p-1.5 text-right">
-                {symbol} <EditableText value={comp.amount.toString()} onChange={(v) => updateComponentAmount(comp.id, v)} />
-              </td>
-              <td className="border border-slate-300 p-1.5 text-right font-mono text-[11px]">
-                {formatCurrency(comp.amount * 12, symbol)}
-              </td>
-            </tr>
-          ))}
-
-          {/* Gross Salary Row */}
-          <tr className="bg-slate-50 font-semibold text-slate-900">
-            <td className="border border-slate-300 p-1.5">{isBn ? 'মোট গ্রস বেতন (Gross Earnings)' : 'Gross Salary (Base + Allowances)'}</td>
-            <td className="border border-slate-300 p-1.5 text-right text-blue-700">{formatCurrency(totals.grossSalary, symbol)}</td>
-            <td className="border border-slate-300 p-1.5 text-right text-blue-700">{formatCurrency(totals.grossSalary * 12, symbol)}</td>
-          </tr>
-
-          {/* Deductions */}
-          {deductions.map((comp) => (
-            <tr key={comp.id} className="text-slate-600 bg-red-50/30">
-              <td className="border border-slate-300 p-1.5 pl-3 text-red-700">
-                - <EditableText value={comp.name} onChange={(v) => updateComponentName(comp.id, v)} />
-              </td>
-              <td className="border border-slate-300 p-1.5 text-right text-red-700">
-                ({symbol} <EditableText value={comp.amount.toString()} onChange={(v) => updateComponentAmount(comp.id, v)} />)
-              </td>
-              <td className="border border-slate-300 p-1.5 text-right text-red-700 font-mono text-[11px]">
-                ({formatCurrency(comp.amount * 12, symbol)})
-              </td>
-            </tr>
-          ))}
-
-          {/* Net Salary Row */}
-          <tr className="bg-slate-200/80 font-bold text-slate-900 border-t-2 border-slate-400">
-            <td className="border border-slate-300 p-2" style={{ color: primaryColor }}>
-              {isBn ? 'প্রদেয় নিট বেতন (Net Payable / Take-Home)' : 'Net Payable Salary (Take Home)'}
-            </td>
-            <td className="border border-slate-300 p-2 text-right font-bold text-sm" style={{ color: primaryColor }}>
-              {formatCurrency(totals.netSalary, symbol)}
-            </td>
-            <td className="border border-slate-300 p-2 text-right font-bold text-sm" style={{ color: primaryColor }}>
-              {formatCurrency(totals.netSalary * 12, symbol)}
-            </td>
-          </tr>
         </tbody>
       </table>
     </div>
