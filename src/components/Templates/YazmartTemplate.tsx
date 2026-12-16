@@ -49,26 +49,16 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
               {company.logoUrl ? (
                 <img src={company.logoUrl} alt={company.name} className="h-14 object-contain" />
               ) : (
-                <div className="flex items-center gap-2.5">
-                  <div className="relative">
-                    <svg className="w-13 h-10 text-amber-500" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M4 6H10L15.6 27.2C15.8 28.1 16.6 28.8 17.6 28.8H38.4C39.4 28.8 40.2 28.1 40.4 27.2L44 12H13" stroke="#f97316" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                      <circle cx="20" cy="34" r="3" fill="#1e293b" />
-                      <circle cx="36" cy="34" r="3" fill="#1e293b" />
-                      <path d="M2 14H8" stroke={primaryColor} strokeWidth="2.5" strokeLinecap="round" />
-                      <path d="M0 20H6" stroke={primaryColor} strokeWidth="2.5" strokeLinecap="round" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="flex items-center text-3xl font-black tracking-tight leading-none">
-                      <span className="text-slate-800">Yaz</span>
-                      <span className="text-amber-500">Mart</span>
+                <div>
+                    <div className="text-3xl font-black tracking-tight leading-none text-slate-800">
+                      <EditableText value={company.name} onChange={(v) => updateCompany('name', v)} />
                     </div>
-                    <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-1 border-t border-slate-300 pt-0.5">
-                      — SHOP SMART, LIVE BETTER —
-                    </p>
+                    {company.tagline?.trim() ? (
+                      <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-1 border-t border-slate-300 pt-0.5">
+                        <EditableText value={company.tagline} onChange={(v) => updateCompany('tagline', v)} />
+                      </p>
+                    ) : null}
                   </div>
-                </div>
               )}
             </div>
 
@@ -183,7 +173,7 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
               <p>
                 <EditableText 
                   multiline 
-                  value={customClosing || "We welcome you to YazMart and wish you a rewarding and successful journey with our team."} 
+                  value={customClosing || `We welcome you to ${company.name} and wish you a rewarding and successful journey with our team.`} 
                   onChange={(v) => onUpdate && onUpdate({ ...data, customClosing: v })} 
                 />
               </p>
@@ -203,7 +193,7 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
         <div className="text-center sm:text-left leading-tight">
           <p className="font-bold text-amber-300 text-sm">
             <EditableText value={company.name} onChange={(v) => updateCompany('name', v)} />
-            <span className="font-normal text-white ml-1.5 opacity-90 text-xs">— Multi-Vendor E-Commerce Platform</span>
+            {company.tagline?.trim() ? <span className="font-normal text-white ml-1.5 opacity-90 text-xs">— {company.tagline}</span> : null}
           </p>
           {company.address?.trim() ? (
             <p className="text-xs opacity-90">
