@@ -75,11 +75,6 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
                   {company.email?.trim() ? <span>E: <EditableText value={company.email} onChange={(v) => updateCompany('email', v)} /></span> : null}
                 </p>
               ) : null}
-              {company.website ? (
-                <p className="font-bold text-blue-600">
-                  <EditableText value={company.website} onChange={(v) => updateCompany('website', v)} />
-                </p>
-              ) : null}
             </div>
           </div>
 
