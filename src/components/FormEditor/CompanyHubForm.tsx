@@ -40,26 +40,17 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
 
   const activeTemplateId = data.style.templateId;
 
-  const handleSelectYazMart = () => {
+  const handleSelectPreset = (companyId: string) => {
+    const preset = getCompanyPreset(companyId);
+    if (!preset) return;
     onChange({
-      ...YAZMART_SAMPLE_DATA,
-      employee: {
-        ...YAZMART_SAMPLE_DATA.employee,
-        ...data.employee,
-      },
+      ...preset,
+      batchEmployees: data.batchEmployees,
+      employee: { ...preset.employee, ...data.employee },
     });
   };
 
-  const handleSelectModernMinimalNoSig = () => {
-    onChange({
-      ...data,
-      style: {
-        ...data.style,
-        templateId: 'modern_minimal_nosig',
-        primaryColor: '#0f172a',
-      },
-    });
-  };
+
 
   const handleSelectElegantFrameNoSig = () => {
     onChange({
@@ -161,7 +152,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
           {/* YazMart Official Card */}
           <button
             type="button"
-            onClick={handleSelectYazMart}
+            onClick={() => handleSelectPreset('sh-tech-zone')}
             className={`p-4 rounded-xl border text-left transition relative flex flex-col justify-between ${
               activeTemplateId === 'yazmart'
                 ? 'bg-slate-900 border-blue-500 ring-2 ring-blue-500/20'
@@ -172,15 +163,15 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-blue-600 border border-blue-400" />
-                  <span className="font-bold text-sm text-slate-100">YazMart Official</span>
-                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: yazmart</span>
+                  <span className="font-bold text-sm text-slate-100">SH Tech Zone</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: sh-tech-zone</span>
                 </div>
                 {activeTemplateId === 'yazmart' && (
                   <Check className="w-4 h-4 text-blue-400" />
                 )}
               </div>
               <p className="text-xs text-slate-400 leading-snug">
-                Official YazMart e-commerce layout with top dual bar, dark info badge & no signatures.
+                SH Tech Zone layout with top dual bar, dark info badge & no signatures.
               </p>
             </div>
             <span className="mt-3 text-[10px] font-semibold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded self-start border border-blue-500/20 flex items-center gap-1">
@@ -191,7 +182,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
           {/* Modern Minimal No-Sign Card */}
           <button
             type="button"
-            onClick={handleSelectModernMinimalNoSig}
+            onClick={() => handleSelectPreset('yazmart')}
             className={`p-4 rounded-xl border text-left transition relative flex flex-col justify-between ${
               activeTemplateId === 'modern_minimal_nosig'
                 ? 'bg-slate-900 border-slate-400 ring-2 ring-slate-400/20'
@@ -202,8 +193,8 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-slate-700 border border-slate-400" />
-                  <span className="font-bold text-sm text-slate-100">Modern Minimal (No-Sign)</span>
-                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: modern-minimal</span>
+                  <span className="font-bold text-sm text-slate-100">YazMart (Modern Minimal)</span>
+                  <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: yazmart</span>
                 </div>
                 {activeTemplateId === 'modern_minimal_nosig' && (
                   <Check className="w-4 h-4 text-slate-300" />
