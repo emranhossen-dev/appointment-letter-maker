@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { AppointmentLetterData } from '../../types/appointment';
-import { FOOD_FOR_HEALTH_SAMPLE_DATA, CREATIVE_DECORE_SAMPLE_DATA, YAZMART_SAMPLE_DATA, ENGLISH_SAMPLE_DATA } from '../../constants/initialData';
+import { FOOD_FOR_HEALTH_SAMPLE_DATA, CREATIVE_DECORE_SAMPLE_DATA, ENGLISH_SAMPLE_DATA } from '../../constants/initialData';
 import { BatchGenerator } from './BatchGenerator';
 import { COMPANY_IDS, getCompanyPreset } from '../../constants/companyPresets';
 import { Building, Check, Plus, Trash2, ShieldCheck, Scissors, ShoppingBag, UserCheck } from 'lucide-react';
