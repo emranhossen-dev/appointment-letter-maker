@@ -342,7 +342,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
                 <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">ID: ardhimart</span>
               </div>
               <p className="text-xs text-slate-400 leading-snug">
-                ArdhiMart letter pad (Modern Minimal layout, no signature).
+                ArdhiMart letter pad with authorized signature.
               </p>
             </div>
             <span className="mt-3 text-[10px] font-semibold text-slate-300 bg-slate-500/10 px-2 py-0.5 rounded self-start border border-slate-500/20">
