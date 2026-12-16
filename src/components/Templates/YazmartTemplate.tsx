@@ -47,7 +47,7 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
             {/* Left: YazMart Logo */}
             <div className="flex items-center gap-3">
               {company.logoUrl ? (
-                <img src={company.logoUrl} alt={company.name} className="h-14 object-contain" />
+                <img src={company.logoUrl} alt={company.name} className="h-24 object-contain" />
               ) : (
                 <div>
                     <div className="text-3xl font-black tracking-tight leading-none text-slate-800">
