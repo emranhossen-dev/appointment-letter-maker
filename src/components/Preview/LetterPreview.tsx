@@ -120,7 +120,7 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition shadow cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5 text-slate-300" />
-            <span>{data.batchEmployees && data.batchEmployees.length > 1 ? `Print All (${data.batchEmployees.length})` : 'Print'}</span>
+            <span>{data.batchEmployees && data.batchEmployees.length >= 1 ? `Print All (${data.batchEmployees.length})` : 'Print'}</span>
           </button>
 
           {/* Download PDF Button */}
@@ -143,7 +143,7 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
           style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
         >
           <div id="appointment-letter-print-area" className="print-area print:w-full">
-            {data.batchEmployees && data.batchEmployees.length > 1 ? (
+            {data.batchEmployees && data.batchEmployees.length >= 1 ? (
               <>
                 <div className="no-print">
                   {renderTemplate(data)}
@@ -153,6 +153,12 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
                     const preset = getCompanyPreset(emp.companyId);
                     const empData: AppointmentLetterData = {
                       ...(preset || data),
+                      company: {
+                        ...(preset?.company || data.company),
+                        logoUrl: data.company.logoUrl || preset?.company.logoUrl,
+                        signatureUrl: data.company.signatureUrl || preset?.company.signatureUrl,
+                        stampUrl: data.company.stampUrl || preset?.company.stampUrl,
+                      },
                       employee: {
                         ...(preset?.employee || data.employee),
                         name: emp.name,

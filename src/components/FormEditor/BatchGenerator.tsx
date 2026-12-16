@@ -11,7 +11,10 @@ interface BatchGeneratorProps {
 }
 
 export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }) => {
-  const [employees, setEmployees] = useState<BatchEmployeeInput[]>([
+  // Restore the imported batch when returning from another tab
+  // (Company Info logo/sign etc.) instead of resetting to samples.
+  const [employees, setEmployees] = useState<BatchEmployeeInput[]>(
+    data.batchEmployees && data.batchEmployees.length > 0 ? data.batchEmployees : [
     {
       id: '1',
       name: 'Md Ibrahim Khalil',
@@ -41,7 +44,9 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
     },
   ]);
 
-  const [activeEmployeeId, setActiveEmployeeId] = useState<string>('1');
+  const [activeEmployeeId, setActiveEmployeeId] = useState<string>(
+    data.batchEmployees && data.batchEmployees.length > 0 ? data.batchEmployees[0].id : '1',
+  );
   const [showCsvImporter, setShowCsvImporter] = useState(false);
   const [csvText, setCsvText] = useState('');
   const [isZipping, setIsZipping] = useState(false);
@@ -98,6 +103,12 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
     const base = preset || data;
     onChange({
       ...base,
+      company: {
+        ...base.company,
+        logoUrl: data.company.logoUrl || base.company.logoUrl,
+        signatureUrl: data.company.signatureUrl || base.company.signatureUrl,
+        stampUrl: data.company.stampUrl || base.company.stampUrl,
+      },
       batchEmployees: currentList,
       employee: {
         ...base.employee,
