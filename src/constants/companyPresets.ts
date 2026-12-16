@@ -1,4 +1,5 @@
 import type { AppointmentLetterData } from '../types/appointment';
+import { YAZMART_LOGO, SH_TECH_ZONE_LOGO } from './companyLogos';
 import {
   CREATIVE_DECORE_SAMPLE_DATA,
   ENGLISH_SAMPLE_DATA,
@@ -26,6 +27,7 @@ ardhimart.style = { ...ardhimart.style, templateId: 'ardhimart', primaryColor: '
 
 // YazMart now uses the Modern Minimal (No-Sign) pad.
 const yazmart = clone(YAZMART_SAMPLE_DATA);
+yazmart.company = { ...yazmart.company, logoUrl: YAZMART_LOGO };
 yazmart.style = { ...yazmart.style, templateId: 'modern_minimal_nosig', primaryColor: '#0f172a' };
 
 // The former YazMart pad is now SH Tech Zone.
@@ -34,7 +36,7 @@ shTechZone.company = {
   ...shTechZone.company,
   name: 'SH Tech Zone',
   tagline: '',
-  logoUrl: '',
+  logoUrl: SH_TECH_ZONE_LOGO,
   address: '85/1, Road-04, Mohammadia Housing Limited',
   city: 'Mohammadpur, Dhaka-1207',
   country: 'Bangladesh',
