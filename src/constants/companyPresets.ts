@@ -1,5 +1,5 @@
 import type { AppointmentLetterData } from '../types/appointment';
-import { YAZMART_LOGO, SH_TECH_ZONE_LOGO } from './companyLogos';
+import { YAZMART_LOGO, SH_TECH_ZONE_LOGO, ARDHIMART_SIGNATURE } from './companyLogos';
 import {
   CREATIVE_DECORE_SAMPLE_DATA,
   ENGLISH_SAMPLE_DATA,
@@ -20,6 +20,7 @@ ardhimart.company = {
   phone: '01895-627138',
   email: 'martardhi@gmail.com',
   website: 'www.ardhimart.com',
+  signatureUrl: ARDHIMART_SIGNATURE,
   signatoryName: 'Ali Neoaz',
   signatoryTitle: 'Founder',
 };
