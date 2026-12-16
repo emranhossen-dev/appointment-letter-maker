@@ -52,57 +52,10 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
 
 
 
-  const handleSelectElegantFrameNoSig = () => {
-    onChange({
-      ...data,
-      style: {
-        ...data.style,
-        templateId: 'elegant_frame_nosig',
-        primaryColor: '#92400e',
-      },
-    });
-  };
 
-  const handleSelectTechEnterpriseNoSig = () => {
-    onChange({
-      ...data,
-      style: {
-        ...data.style,
-        templateId: 'tech_enterprise_nosig',
-        primaryColor: '#0369a1',
-      },
-    });
-  };
 
-  const handleSelectCreativeDecore = () => {
-    onChange({
-      ...CREATIVE_DECORE_SAMPLE_DATA,
-      employee: {
-        ...CREATIVE_DECORE_SAMPLE_DATA.employee,
-        ...data.employee,
-      },
-    });
-  };
 
-  const handleSelectFoodForHealth = () => {
-    onChange({
-      ...FOOD_FOR_HEALTH_SAMPLE_DATA,
-      employee: {
-        ...FOOD_FOR_HEALTH_SAMPLE_DATA.employee,
-        ...data.employee,
-      },
-    });
-  };
 
-  const handleSelectCorporateTech = () => {
-    onChange({
-      ...ENGLISH_SAMPLE_DATA,
-      employee: {
-        ...ENGLISH_SAMPLE_DATA.employee,
-        ...data.employee,
-      },
-    });
-  };
 
   const handleSaveCurrentAsPreset = (e: React.FormEvent) => {
     e.preventDefault();
@@ -212,7 +165,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
           {/* Elegant Frame No-Sign Card */}
           <button
             type="button"
-            onClick={handleSelectElegantFrameNoSig}
+            onClick={() => handleSelectPreset('elegant-frame')}
             className={`p-4 rounded-xl border text-left transition relative flex flex-col justify-between ${
               activeTemplateId === 'elegant_frame_nosig'
                 ? 'bg-slate-900 border-amber-600 ring-2 ring-amber-600/20'
@@ -242,7 +195,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
           {/* Tech Enterprise No-Sign Card */}
           <button
             type="button"
-            onClick={handleSelectTechEnterpriseNoSig}
+            onClick={() => handleSelectPreset('tech-enterprise')}
             className={`p-4 rounded-xl border text-left transition relative flex flex-col justify-between ${
               activeTemplateId === 'tech_enterprise_nosig'
                 ? 'bg-slate-900 border-cyan-500 ring-2 ring-cyan-500/20'
@@ -272,7 +225,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
           {/* Creative Decore Hand Stitch Card */}
           <button
             type="button"
-            onClick={handleSelectCreativeDecore}
+            onClick={() => handleSelectPreset('creative-decore')}
             className={`p-4 rounded-xl border text-left transition relative flex flex-col justify-between ${
               activeTemplateId === 'creative_decore'
                 ? 'bg-slate-900 border-amber-500 ring-2 ring-amber-500/20'
@@ -302,7 +255,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
           {/* Food For Health Card */}
           <button
             type="button"
-            onClick={handleSelectFoodForHealth}
+            onClick={() => handleSelectPreset('food-for-health')}
             className={`p-4 rounded-xl border text-left transition relative flex flex-col justify-between ${
               activeTemplateId === 'food_for_health'
                 ? 'bg-slate-900 border-emerald-500 ring-2 ring-emerald-500/20'
@@ -353,7 +306,7 @@ export const CompanyHubForm: React.FC<CompanyHubFormProps> = ({ data, onChange }
           {/* Standard Corporate Tech Card */}
           <button
             type="button"
-            onClick={handleSelectCorporateTech}
+            onClick={() => handleSelectPreset('corporate')}
             className={`p-4 rounded-xl border text-left transition relative flex flex-col justify-between ${
               activeTemplateId === 'corporate'
                 ? 'bg-slate-900 border-blue-500 ring-2 ring-blue-500/20'
