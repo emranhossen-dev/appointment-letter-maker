@@ -27,7 +27,7 @@ ardhimart.style = { ...ardhimart.style, templateId: 'ardhimart', primaryColor: '
 
 // YazMart now uses the Modern Minimal (No-Sign) pad.
 const yazmart = clone(YAZMART_SAMPLE_DATA);
-yazmart.company = { ...yazmart.company, logoUrl: YAZMART_LOGO };
+yazmart.company = { ...yazmart.company, logoUrl: YAZMART_LOGO, tagline: '' };
 yazmart.style = { ...yazmart.style, templateId: 'modern_minimal_nosig', primaryColor: '#0f172a' };
 
 // The former YazMart pad is now SH Tech Zone.

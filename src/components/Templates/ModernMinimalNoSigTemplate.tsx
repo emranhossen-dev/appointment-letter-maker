@@ -43,13 +43,13 @@ export const ModernMinimalNoSigTemplate: React.FC<TemplateProps> = ({ data, onUp
           <div className="flex justify-between items-start border-b border-slate-200 pb-4 mb-4">
             <div>
               {company.logoUrl ? (
-                <img src={company.logoUrl} alt={company.name} className="h-12 object-contain" />
+                <img src={company.logoUrl} alt={company.name} className="h-20 object-contain" />
               ) : (
                 <h1 className="text-2xl font-extrabold tracking-tight uppercase" style={{ color: primaryColor }}>
                   <EditableText value={company.name} onChange={(v) => updateCompany('name', v)} />
                 </h1>
               )}
-              {company.tagline && (
+              {!company.logoUrl && company.tagline && (
                 <p className="text-xs text-slate-500 font-medium tracking-wide mt-0.5">
                   <EditableText value={company.tagline} onChange={(v) => updateCompany('tagline', v)} />
                 </p>
