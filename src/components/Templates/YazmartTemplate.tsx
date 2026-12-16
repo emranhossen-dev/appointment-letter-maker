@@ -124,12 +124,7 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
 
           <div className="mt-10 flex justify-end">
             <div className="w-56 text-sm">
-              <p className="font-semibold mb-14">Sincerely,</p>
-              {company.signatureUrl ? (
-                <img src={company.signatureUrl} alt="Founder signature" className="h-12 object-contain mb-1" />
-              ) : (
-                <div className="border-t border-slate-400 mb-2" />
-              )}
+              <p className="font-semibold mb-2">Sincerely,</p>
               <p className="font-semibold"><EditableText value={company.signatoryName || 'Founder'} onChange={(v) => updateCompany('signatoryName', v)} /></p>
               <p><EditableText value={company.signatoryTitle || 'Founder'} onChange={(v) => updateCompany('signatoryTitle', v)} /></p>
               <p>{company.name}</p>
