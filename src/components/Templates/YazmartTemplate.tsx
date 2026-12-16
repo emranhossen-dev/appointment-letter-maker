@@ -1,7 +1,6 @@
 import React from 'react';
 import type { AppointmentLetterData } from '../../types/appointment';
-import { formatDateDisplay, formatDynamicOpening, formatDynamicSubject } from '../../utils/formatters';
-import { SalaryTable } from './SalaryTable';
+import { formatDateDisplay } from '../../utils/formatters';
 import { EditableText } from './EditableText';
 
 interface TemplateProps {
@@ -10,10 +9,8 @@ interface TemplateProps {
 }
 
 export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => {
-  const { company, employee, compensation, clauses, style, customSubject, customGreeting, customOpeningParagraph, customClosing } = data;
+  const { company, employee, compensation, style } = data;
   const primaryColor = style.primaryColor || '#1d4ed8'; // Royal Blue
-  const lang = style.language || 'en';
-  const isBn = lang === 'bn';
 
   const updateCompany = (field: string, val: string) => {
     if (onUpdate) onUpdate({ ...data, company: { ...company, [field]: val } });
@@ -23,12 +20,6 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
     if (onUpdate) onUpdate({ ...data, employee: { ...employee, [field]: val } });
   };
 
-  const updateClause = (id: string, field: 'title' | 'content', val: string) => {
-    if (onUpdate) {
-      const updatedClauses = clauses.map(c => c.id === id ? { ...c, [field]: val } : c);
-      onUpdate({ ...data, clauses: updatedClauses });
-    }
-  };
 
   return (
     <div className="a4-sheet full-bleed text-slate-800 relative bg-white flex flex-col justify-between p-0 shadow-2xl font-sans overflow-hidden h-[297mm] min-h-[297mm] max-h-[297mm] box-border">
@@ -92,94 +83,56 @@ export const YazmartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) => 
             </div>
           </div>
 
-          {/* Candidate Dark Metadata Banner */}
-          <div className="bg-[#0f172a] text-white px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium mb-4 shadow-sm flex items-center justify-between">
+          <h1 className="text-center text-[26px] font-bold mt-4 mb-6" style={{ color: primaryColor }}>Letter of Appointment</h1>
+
+          <div className="flex justify-between items-start text-sm">
             <div>
-              <span className="text-slate-400 uppercase tracking-wider text-[10px] sm:text-xs">{isBn ? 'প্রাপক:' : 'APPOINTMENT FOR:'} </span>
-              <span className="font-bold text-amber-400 text-xs sm:text-sm"><EditableText value={employee.name} onChange={(v) => updateEmployee('name', v)} /></span>
+              <p>To:</p>
+              <p className="font-semibold"><EditableText value={employee.name} onChange={(v) => updateEmployee('name', v)} /></p>
+              {employee.address?.trim() && <p><EditableText value={employee.address} onChange={(v) => updateEmployee('address', v)} /></p>}
+              {employee.department?.trim() && <p>{employee.department}</p>}
             </div>
-            <div>
-              <span className="text-slate-400 uppercase tracking-wider text-[10px] sm:text-xs">{isBn ? 'পদবী:' : 'ROLE:'} </span>
-              <span className="font-bold text-white text-xs sm:text-sm"><EditableText value={employee.designation} onChange={(v) => updateEmployee('designation', v)} /></span>
-            </div>
-            <div>
-              <span className="text-slate-400 uppercase tracking-wider text-[10px] sm:text-xs">{isBn ? 'তারিখ:' : 'DATE:'} </span>
-              <span className="font-bold text-white text-xs sm:text-sm">
-                <EditableText value={formatDateDisplay(employee.issueDate, lang)} onChange={(v) => updateEmployee('issueDate', v)} />
-              </span>
-            </div>
+            <p><EditableText value={formatDateDisplay(employee.issueDate, 'en')} onChange={(v) => updateEmployee('issueDate', v)} /></p>
           </div>
 
-          {/* Subject Line (NO EMP Ref ID on the right!) */}
-          <div className="mb-3.5 border-b border-slate-300 pb-1.5">
-            <h2 className="text-base sm:text-lg font-bold uppercase tracking-tight" style={{ color: primaryColor }}>
-              <EditableText 
-                value={formatDynamicSubject(customSubject, data)} 
-                onChange={(v) => onUpdate && onUpdate({ ...data, customSubject: v })} 
-              />
-            </h2>
+          <p className="font-bold text-sm mt-6">
+            Subject: Letter of Appointment for the post{' '}
+            <EditableText value={employee.designation} onChange={(v) => updateEmployee('designation', v)} />
+          </p>
+
+          <div className="text-sm leading-relaxed mt-5 space-y-4 text-slate-800 text-justify">
+            <p className="font-semibold">Dear {employee.name},</p>
+            <p>
+              We are pleased to inform you that you have been selected for the position of {employee.designation} at
+              {' '}{company.name}, effective from {formatDateDisplay(employee.joiningDate, 'en')}. Your skills,
+              dedication, and enthusiasm align with our vision and goals.
+            </p>
+            <p>
+              In this role, you will contribute to our team with your expertise and creative ideas. We believe your
+              dedication will help strengthen {company.name} and achieve continued growth and success.
+            </p>
+            <p>
+              Your appointment includes the agreed compensation and employment terms in accordance with {company.name}'s
+              policies. Your basic salary will be BDT {compensation.baseSalary.toLocaleString()} per month.
+            </p>
+            <p>Please confirm your acceptance of this offer by signing and returning this letter.</p>
+            <p>
+              We look forward to welcoming you to {company.name} and working together to build our brand and achieve
+              continued growth and success.
+            </p>
           </div>
 
-          {/* Recipient Greeting & Opening */}
-          <div className="space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
-            <p className="font-bold text-slate-900 text-sm sm:text-base">
-              <EditableText 
-                value={customGreeting || (isBn ? `প্রিয় ${employee.name},` : `Dear ${employee.name},`)} 
-                onChange={(v) => onUpdate && onUpdate({ ...data, customGreeting: v })} 
-              />
-            </p>
-
-            <p className="text-slate-700">
-              <EditableText 
-                multiline
-                value={formatDynamicOpening(customOpeningParagraph, data)} 
-                onChange={(v) => onUpdate && onUpdate({ ...data, customOpeningParagraph: v })} 
-              />
-            </p>
-
-            {/* ONLY Condition Clauses Section Made Smaller & Compact */}
-            {clauses && clauses.length > 0 && (
-              <div className="space-y-1.5 my-2">
-                {clauses.map((clause) => (
-                  <div key={clause.id} className="text-[10.5px] sm:text-[11.5px] border-l-2 pl-2.5 py-0.5 leading-tight" style={{ borderColor: primaryColor }}>
-                    <h4 className="font-bold text-slate-900 mb-0.5 text-[11px] sm:text-[12px]">
-                      <EditableText value={clause.title} onChange={(v) => updateClause(clause.id, 'title', v)} />
-                    </h4>
-                    <p className="text-slate-700 leading-snug">
-                      <EditableText multiline value={clause.content} onChange={(v) => updateClause(clause.id, 'content', v)} />
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Salary Annexure Table */}
-            <SalaryTable 
-              compensation={compensation} 
-              primaryColor={primaryColor} 
-              lang={lang} 
-              onUpdate={(updatedComp) => onUpdate && onUpdate({ ...data, compensation: updatedComp })}
-            />
-
-            {/* Closing Paragraphs Below Salary Table */}
-            <div className="space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed mt-3">
-              <p>
-                <EditableText 
-                  multiline 
-                  value="You are required to adhere strictly to quality operational standards and maintain confidentiality regarding company platform designs, merchant algorithms, and trade strategies." 
-                  onChange={() => {}}
-                />
-              </p>
-              <p>
-                <EditableText 
-                  multiline 
-                  value={customClosing || `We welcome you to ${company.name} and wish you a rewarding and successful journey with our team.`} 
-                  onChange={(v) => onUpdate && onUpdate({ ...data, customClosing: v })} 
-                />
-              </p>
-              <p className="font-bold text-slate-900 pt-1 text-sm sm:text-base">
-                Thank you.
-              </p>
+          <div className="mt-10 flex justify-end">
+            <div className="w-56 text-sm">
+              <p className="font-semibold mb-14">Sincerely,</p>
+              {company.signatureUrl ? (
+                <img src={company.signatureUrl} alt="Founder signature" className="h-12 object-contain mb-1" />
+              ) : (
+                <div className="border-t border-slate-400 mb-2" />
+              )}
+              <p className="font-semibold"><EditableText value={company.signatoryName || 'Founder'} onChange={(v) => updateCompany('signatoryName', v)} /></p>
+              <p><EditableText value={company.signatoryTitle || 'Founder'} onChange={(v) => updateCompany('signatoryTitle', v)} /></p>
+              <p>{company.name}</p>
             </div>
           </div>
         </div>
