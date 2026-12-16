@@ -105,7 +105,7 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({ data, onChange }
       ...base,
       company: {
         ...base.company,
-        logoUrl: data.company.logoUrl || base.company.logoUrl,
+        logoUrl: base.company.logoUrl || data.company.logoUrl,
         signatureUrl: data.company.signatureUrl || base.company.signatureUrl,
         stampUrl: data.company.stampUrl || base.company.stampUrl,
       },
