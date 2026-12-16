@@ -19,7 +19,7 @@ export const ArdhiMartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) =
 
   return (
     <div className="a4-sheet full-bleed text-slate-800 relative bg-white flex flex-col justify-between p-0 shadow-2xl font-sans overflow-hidden h-[297mm] min-h-[297mm] max-h-[297mm] box-border">
-      <div className="px-14 pt-10 flex-1 flex flex-col">
+      <div className="px-12 pt-8 flex-1 flex flex-col">
         {/* Header */}
         <div className="flex justify-between items-start">
           <div>
@@ -46,7 +46,7 @@ export const ArdhiMartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) =
         <div className="border-t-2 border-[#1b3a6b] mt-3" />
         <div className="border-t border-orange-400 mt-[3px]" />
 
-        <h1 className="text-center text-[26px] font-bold text-[#1b3a6b] mt-8 mb-8">Letter of Appointment</h1>
+        <h1 className="text-center text-[26px] font-bold text-[#1b3a6b] mt-6 mb-6">Letter of Appointment</h1>
 
         <div className="flex justify-between items-start text-sm">
           <div>
@@ -93,7 +93,7 @@ export const ArdhiMartTemplate: React.FC<TemplateProps> = ({ data, onUpdate }) =
         </div>
 
         {/* Founder signature only */}
-        <div className="mt-auto flex justify-end pb-10">
+        <div className="mt-auto flex justify-end pb-6">
           <div className="w-56 text-sm">
             <p className="font-semibold mb-14">Sincerely,</p>
             {company.signatureUrl ? (

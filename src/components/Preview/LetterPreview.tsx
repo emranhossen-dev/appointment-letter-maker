@@ -155,7 +155,7 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({ data, onUpdate }) 
                       ...(preset || data),
                       company: {
                         ...(preset?.company || data.company),
-                        logoUrl: preset?.company.logoUrl || data.company.logoUrl,
+                        logoUrl: preset ? preset.company.logoUrl : data.company.logoUrl,
                         signatureUrl: preset?.company.signatureUrl || data.company.signatureUrl,
                         stampUrl: data.company.stampUrl || preset?.company.stampUrl,
                       },
